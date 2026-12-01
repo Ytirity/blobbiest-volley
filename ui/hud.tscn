@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://d0bvels6kvyg8"]
+
+[ext_resource type="Script" uid="uid://bnu8m68naeymu" path="res://ui/hud.gd" id="1_rbyyf"]
+
+[node name="HUD" type="Control" unique_id=587366266]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_rbyyf")
+
+[node name="MenuBackground" type="ColorRect" parent="." unique_id=411251844]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 0.78431374)
+
+[node name="MainMenu" type="CenterContainer" parent="." unique_id=1449385946]
+layout_mode = 0
+offset_left = 408.0
+offset_top = 240.0
+offset_right = 744.0
+offset_bottom = 472.0
+
+[node name="MainLayout" type="VBoxContainer" parent="MainMenu" unique_id=1452599144]
+layout_mode = 2
+
+[node name="GameTitle" type="Label" parent="MainMenu/MainLayout" unique_id=408424525]
+layout_mode = 2
+text = "Blobbiest Volley"
+
+[node name="SettingsGrid" type="GridContainer" parent="MainMenu/MainLayout" unique_id=370418114]
+layout_mode = 2
+columns = 2
+
+[node name="P1ColorLabel" type="Label" parent="MainMenu/MainLayout/SettingsGrid" unique_id=1121752138]
+layout_mode = 2
+text = "Игрок 1"
+
+[node name="P1ColorPicker" type="ColorPickerButton" parent="MainMenu/MainLayout/SettingsGrid" unique_id=1050090840]
+layout_mode = 2
+
+[node name="P2ColorLabel" type="Label" parent="MainMenu/MainLayout/SettingsGrid" unique_id=574880894]
+layout_mode = 2
+text = "Игрок 2"
+
+[node name="P2ColorPicker" type="ColorPickerButton" parent="MainMenu/MainLayout/SettingsGrid" unique_id=1539101655]
+layout_mode = 2
+
+[node name="FieldLabel" type="Label" parent="MainMenu/MainLayout/SettingsGrid" unique_id=205417773]
+layout_mode = 2
+text = "Поле"
+
+[node name="FieldOptionButton" type="OptionButton" parent="MainMenu/MainLayout/SettingsGrid" unique_id=452158567]
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="MainMenu/MainLayout" unique_id=1345213792]
+layout_mode = 2
+text = "ИГРАТЬ"
+
+[node name="InGameUI" type="Control" parent="." unique_id=829141734]
+anchors_preset = 0
+offset_left = 552.0
+offset_right = 592.0
+offset_bottom = 40.0
+
+[node name="ScoreLabel" type="Label" parent="InGameUI" unique_id=1043728177]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "0 : 0"

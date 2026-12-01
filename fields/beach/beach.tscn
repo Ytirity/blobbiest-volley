@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://decelh4c4mr8p"]
+
+[ext_resource type="Script" uid="uid://dl3efjl2jbgmp" path="res://fields/beach/beach_field.gd" id="1_os42n"]
+[ext_resource type="PackedScene" uid="uid://cgbmjsmjwfk0j" path="res://fields/beach/net_mesh.glb" id="2_dultf"]
+[ext_resource type="Texture2D" uid="uid://c521pnd3oss65" path="res://resources/sand.png" id="2_hmdk2"]
+[ext_resource type="Texture2D" uid="uid://0w21i5iqh1fm" path="res://resources/beach.png" id="4_wuty8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uj8ga"]
+size = Vector3(60, 10, 150)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l88n8"]
+albedo_texture = ExtResource("2_hmdk2")
+
+[sub_resource type="BoxMesh" id="BoxMesh_dultf"]
+material = SubResource("StandardMaterial3D_l88n8")
+size = Vector3(100, 2, 100)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_os42n"]
+height = 60.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eb02w"]
+size = Vector3(60, 18, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hmdk2"]
+size = Vector3(60, 60, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qu7sw"]
+size = Vector3(60, 10, 150)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dultf"]
+size = Vector3(60, 2, 50)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wuty8"]
+size = Vector3(60, 2, 50)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wuty8"]
+albedo_texture = ExtResource("4_wuty8")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_dultf"]
+material = SubResource("StandardMaterial3D_wuty8")
+size = Vector2(100, 60)
+
+[node name="BeachField" type="Node3D" unique_id=1186437249 node_paths=PackedStringArray("left_ball_spawn", "right_ball_spawn", "left_player_spawn", "right_player_spawn", "left_floor_zone", "right_floor_zone")]
+script = ExtResource("1_os42n")
+left_ball_spawn = NodePath("SpawnPoints/BallSpawnLeft")
+right_ball_spawn = NodePath("SpawnPoints/BallSpawnRight")
+left_player_spawn = NodePath("SpawnPoints/PlayerSpawnLeft")
+right_player_spawn = NodePath("SpawnPoints/PlayerSpawnRight")
+left_floor_zone = NodePath("ScoreZoneLeft")
+right_floor_zone = NodePath("ScoreZoneRight")
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=609795666]
+collision_mask = 0
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1361459617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+shape = SubResource("BoxShape3D_uj8ga")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1558874665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, -1, 0)
+mesh = SubResource("BoxMesh_dultf")
+
+[node name="Net" type="StaticBody3D" parent="." unique_id=1101161316]
+collision_mask = 0
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D_tip" type="CollisionShape3D" parent="Net" unique_id=1182496835]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 18, 0)
+shape = SubResource("CylinderShape3D_os42n")
+
+[node name="CollisionShape3D_body" type="CollisionShape3D" parent="Net" unique_id=1779558183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0)
+shape = SubResource("BoxShape3D_eb02w")
+
+[node name="net_mesh" parent="Net" unique_id=1138995918 instance=ExtResource("2_dultf")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 8.4, 0)
+
+[node name="PlayerBarrier" type="StaticBody3D" parent="." unique_id=2024116428]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerBarrier" unique_id=1520192643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 29, 0)
+shape = SubResource("BoxShape3D_hmdk2")
+
+[node name="AllBarrier" type="StaticBody3D" parent="." unique_id=1883427785]
+collision_mask = 0
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="AllBarrier" unique_id=130411924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 59, 0)
+shape = SubResource("BoxShape3D_qu7sw")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="AllBarrier" unique_id=1933674058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 29, -55)
+shape = SubResource("BoxShape3D_hmdk2")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="AllBarrier" unique_id=577962172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 29, 55)
+shape = SubResource("BoxShape3D_hmdk2")
+
+[node name="ScoreZoneLeft" type="Area3D" parent="." unique_id=1427443957]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ScoreZoneLeft" unique_id=1205017002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -25)
+shape = SubResource("BoxShape3D_dultf")
+
+[node name="ScoreZoneRight" type="Area3D" parent="." unique_id=1774096242]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ScoreZoneRight" unique_id=1088601813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 25)
+shape = SubResource("BoxShape3D_wuty8")
+
+[node name="SpawnPoints" type="Node3D" parent="." unique_id=733555746]
+
+[node name="BallSpawnRight" type="Marker3D" parent="SpawnPoints" unique_id=1635410019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15, 25)
+
+[node name="BallSpawnLeft" type="Marker3D" parent="SpawnPoints" unique_id=1211251656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15, -25)
+
+[node name="PlayerSpawnRight" type="Marker3D" parent="SpawnPoints" unique_id=730427825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 35)
+
+[node name="PlayerSpawnLeft" type="Marker3D" parent="SpawnPoints" unique_id=1095378649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -35)
+
+[node name="Background" type="Node3D" parent="." unique_id=1145530483]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Background" unique_id=2046838975]
+transform = Transform3D(2.9802322e-08, -1, 0, -4.371139e-08, -1.3027009e-15, -1, 1, 2.9802322e-08, -4.371139e-08, 60, 28, 0)
+mesh = SubResource("PlaneMesh_dultf")

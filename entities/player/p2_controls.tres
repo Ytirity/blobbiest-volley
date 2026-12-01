@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PlayerControls" format=3 uid="uid://bwktigtys5qlv"]
+
+[ext_resource type="Script" uid="uid://cqsfnyquk5vo" path="res://entities/player/player_controls.gd" id="1_j1m5l"]
+
+[resource]
+script = ExtResource("1_j1m5l")
+move_left = &"p2_left"
+move_right = &"p2_right"
+jump = &"p2_jump"
+metadata/_custom_type_script = "uid://cqsfnyquk5vo"

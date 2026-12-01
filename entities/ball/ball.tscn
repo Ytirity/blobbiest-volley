@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://ixlihy3jxv2n"]
+
+[ext_resource type="Script" uid="uid://cgmoqi7iduwqq" path="res://entities/ball/ball.gd" id="1_61umk"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_61umk"]
+friction = 0.0
+bounce = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_ilxo7"]
+radius = 1.0
+height = 2.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ilxo7"]
+radius = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_uj8ga"]
+radius = 1.1
+
+[node name="Ball" type="RigidBody3D" unique_id=129939778]
+collision_layer = 4
+collision_mask = 7
+axis_lock_linear_x = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+mass = 0.05
+physics_material_override = SubResource("PhysicsMaterial_61umk")
+contact_monitor = true
+max_contacts_reported = 5
+script = ExtResource("1_61umk")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1903906835]
+mesh = SubResource("SphereMesh_ilxo7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=373788496]
+shape = SubResource("SphereShape3D_ilxo7")
+
+[node name="ActivationArea" type="Area3D" parent="." unique_id=1714307500]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ActivationArea" unique_id=990134382]
+shape = SubResource("SphereShape3D_uj8ga")

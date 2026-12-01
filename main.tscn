@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bt57bjykwxt4m"]
+
+[ext_resource type="Script" uid="uid://ddnng18lg2xls" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://qwg6vxk15wc5" path="res://gameplay_manager.gd" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://d0bvels6kvyg8" path="res://ui/hud.tscn" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://bwd2kob5qbplj" path="res://common/network_manager.gd" id="4_1bvp3"]
+
+[node name="Main" type="Node" unique_id=1030524350]
+script = ExtResource("1_ig7tw")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=401197594]
+transform = Transform3D(-4.3711385e-08, 0.25881904, -0.96592575, 0, 0.9659258, 0.258819, 0.99999994, 1.131334e-08, -4.2221956e-08, -40, 40, 0)
+projection = 1
+size = 70.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=202516032]
+transform = Transform3D(0.8660254, 0.35355335, -0.35355335, 0, 0.7071067, 0.7071067, 0.5, -0.61237234, 0.61237234, -10, 200, -10)
+shadow_enabled = true
+
+[node name="GameplayManager" type="Node" parent="." unique_id=456093115]
+script = ExtResource("2_h2yge")
+metadata/_custom_type_script = "uid://qwg6vxk15wc5"
+
+[node name="HUD" parent="." unique_id=587366266 instance=ExtResource("3_h2yge")]
+
+[node name="NetworkManager" type="Node" parent="." unique_id=1390828058]
+script = ExtResource("4_1bvp3")
+metadata/_custom_type_script = "uid://bwd2kob5qbplj"

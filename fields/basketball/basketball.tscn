@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://cm4lgoym4rgvy"]
+
+[ext_resource type="Script" uid="uid://obl3p437bygv" path="res://fields/basketball/basketball_field.gd" id="1_8ydpn"]
+[ext_resource type="Texture2D" uid="uid://074aypkwnxlw" path="res://resources/basketball_floor.png" id="2_f5204"]
+[ext_resource type="Texture2D" uid="uid://0w21i5iqh1fm" path="res://resources/beach.png" id="3_2vuxh"]
+[ext_resource type="Texture2D" uid="uid://xl20urrieqfu" path="res://resources/basketball_wall2.png" id="3_axowa"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_axowa"]
+size = Vector3(60, 10, 150)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f5204"]
+albedo_texture = ExtResource("2_f5204")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_f5204"]
+lightmap_size_hint = Vector2i(502, 502)
+size = Vector2(100, 60)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_17c26"]
+size = Vector3(60, 10, 150)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gp21l"]
+size = Vector3(60, 60, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bhaxe"]
+albedo_texture = ExtResource("3_axowa")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wuty8"]
+albedo_texture = ExtResource("3_2vuxh")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_btnxx"]
+material = SubResource("StandardMaterial3D_wuty8")
+size = Vector2(100, 60)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2vuxh"]
+radius = 0.6
+height = 10.0
+
+[sub_resource type="TorusMesh" id="TorusMesh_ilxo7"]
+inner_radius = 10.0
+outer_radius = 9.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hnglm"]
+size = Vector3(1, 1, 15)
+
+[node name="Basketball" type="Node3D" unique_id=1936286752 node_paths=PackedStringArray("left_ball_spawn", "right_ball_spawn", "left_player_spawn", "right_player_spawn", "left_floor_zone", "right_floor_zone")]
+script = ExtResource("1_8ydpn")
+left_ball_spawn = NodePath("SpawnPoints/BallSpawnLeft")
+right_ball_spawn = NodePath("SpawnPoints/BallSpawnRight")
+left_player_spawn = NodePath("SpawnPoints/PlayerSpawnLeft")
+right_player_spawn = NodePath("SpawnPoints/PlayerSpawnRight")
+left_floor_zone = NodePath("LeftBasket/ScoreZoneLeft")
+right_floor_zone = NodePath("RightBasket/ScoreZoneRight")
+metadata/_custom_type_script = "uid://dacbxalpnu4sv"
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1784491077]
+collision_mask = 0
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=364263024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+shape = SubResource("BoxShape3D_axowa")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=884315209]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_f5204")
+mesh = SubResource("PlaneMesh_f5204")
+
+[node name="AllBarrier" type="StaticBody3D" parent="." unique_id=966199612]
+collision_mask = 0
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="AllBarrier" unique_id=2038394665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 59, 0)
+shape = SubResource("BoxShape3D_17c26")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="AllBarrier" unique_id=1479035550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 29, -55)
+shape = SubResource("BoxShape3D_gp21l")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="AllBarrier" unique_id=1053564865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 29, 55)
+shape = SubResource("BoxShape3D_gp21l")
+
+[node name="SpawnPoints" type="Node3D" parent="." unique_id=1956241273]
+
+[node name="BallSpawnRight" type="Marker3D" parent="SpawnPoints" unique_id=1485811076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15, 15)
+
+[node name="BallSpawnLeft" type="Marker3D" parent="SpawnPoints" unique_id=365170749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15, -15)
+
+[node name="PlayerSpawnRight" type="Marker3D" parent="SpawnPoints" unique_id=1639401446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 35)
+
+[node name="PlayerSpawnLeft" type="Marker3D" parent="SpawnPoints" unique_id=470751524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -35)
+
+[node name="Background" type="Node3D" parent="." unique_id=2024030513]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Background" unique_id=719537942]
+transform = Transform3D(2.9802322e-08, -1, 0, -4.371139e-08, -1.3027009e-15, -1, 1, 2.9802322e-08, -4.371139e-08, 30, 28, 0)
+material_override = SubResource("StandardMaterial3D_bhaxe")
+mesh = SubResource("PlaneMesh_btnxx")
+
+[node name="LeftBasket" type="StaticBody3D" parent="." unique_id=976160231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, -50)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftBasket" unique_id=491089864]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 9.4)
+shape = SubResource("CapsuleShape3D_2vuxh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LeftBasket" unique_id=9268448]
+mesh = SubResource("TorusMesh_ilxo7")
+
+[node name="ScoreZoneLeft" type="Area3D" parent="LeftBasket" unique_id=719363305]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftBasket/ScoreZoneLeft" unique_id=783118820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_hnglm")
+
+[node name="RightBasket" type="StaticBody3D" parent="." unique_id=1944797984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 50)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightBasket" unique_id=218148749]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, -9.599998)
+shape = SubResource("CapsuleShape3D_2vuxh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RightBasket" unique_id=1975447185]
+mesh = SubResource("TorusMesh_ilxo7")
+
+[node name="ScoreZoneRight" type="Area3D" parent="RightBasket" unique_id=42427269]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightBasket/ScoreZoneRight" unique_id=1190322369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_hnglm")
